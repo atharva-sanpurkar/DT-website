@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merit-Based IoT Access - Student Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-microchip"></i>
+                <span>IoT Access</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active" data-page="home">Home</a>
+                <a href="#dashboard" class="nav-link" data-page="dashboard">Dashboard</a>
+                <a href="#tasks" class="nav-link" data-page="tasks">Tasks</a>
+                <a href="#booking" class="nav-link" data-page="booking">Booking</a>
+                <a href="#mentorship" class="nav-link" data-page="mentorship">Mentorship</a>
+                <a href="#admin" class="nav-link admin-only" data-page="admin" style="display: none;">Admin</a>
+            </div>
+            <div class="nav-user">
+                <span id="currentUser">Not Logged In</span>
+                <button id="loginBtn" class="btn btn-primary">Login</button>
+                <button id="logoutBtn" class="btn btn-secondary" style="display: none;">Logout</button>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <h1>Merit-Based College Ecosystem</h1>
+                <p class="hero-subtitle">Unlock premium tools, mentorship, and labs through skill progression and performance</p>
+                <div class="feature-cards">
+                    <div class="feature-card">
+                        <i class="fas fa-user-plus"></i>
+                        <h3>Register & Test</h3>
+                        <p>Sign up, take psychometric and personality tests to determine your starting tier</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Progress & Unlock</h3>
+                        <p>Earn points, complete projects, and unlock premium resources based on merit</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-users"></i>
+                        <h3>Collaborate & Mentor</h3>
+                        <p>Join project pods, mentor peers, and access industry-level resources</p>
+                    </div>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-primary btn-large" onclick="showPage('register')">
+                        <i class="fas fa-user-plus"></i> Register as New Student
+                    </button>
+                    <button class="btn btn-secondary btn-large" onclick="showLoginModal()">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </div>
+                <div class="demo-login">
+                    <h3>Demo Students</h3>
+                    <div class="demo-buttons">
+                        <button class="btn btn-demo" data-student="alex">Alex Chen (CS, 3rd Year) - Tier 1</button>
+                        <button class="btn btn-demo" data-student="sarah">Sarah Johnson (ECE, 2nd Year) - Tier 2</button>
+                        <button class="btn btn-demo" data-student="mike">Mike Rodriguez (IT, 4th Year) - Tier 3</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration Page -->
+        <section id="register" class="page">
+            <div class="registration-container">
+                <h2>Student Registration</h2>
+                <div class="registration-form">
+                    <form id="registrationForm">
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" name="fullName" required class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="course">Course/Program *</label>
+                            <select id="course" name="course" required class="form-input">
+                                <option value="">Select Course</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Electronics & Communication">Electronics & Communication</option>
+                                <option value="Information Technology">Information Technology</option>
+                                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="year">Academic Year *</label>
+                            <select id="year" name="year" required class="form-input">
+                                <option value="">Select Year</option>
+                                <option value="1st Year">1st Year</option>
+                                <option value="2nd Year">2nd Year</option>
+                                <option value="3rd Year">3rd Year</option>
+                                <option value="4th Year">4th Year</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="skills">Current Skills (comma-separated)</label>
+                            <textarea id="skills" name="skills" placeholder="e.g., Python, JavaScript, Arduino, Machine Learning" class="form-input"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="interests">Areas of Interest</label>
+                            <textarea id="interests" name="interests" placeholder="e.g., IoT, Web Development, AI, Robotics" class="form-input"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-arrow-right"></i> Register & Take Psychometric Test
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="showPage('home')">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Psychometric Test Page -->
+        <section id="psychometricTest" class="page">
+            <div class="test-container">
+                <h2>Psychometric Assessment</h2>
+                <div class="test-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="testProgress"></div>
+                    </div>
+                    <span id="testProgressText">Question 1 of 10</span>
+                </div>
+                <div class="test-content" id="testContent">
+                    <!-- Test questions will be populated by JavaScript -->
+                </div>
+                <div class="test-actions">
+                    <button id="prevQuestion" class="btn btn-secondary" onclick="previousQuestion()" disabled>Previous</button>
+                    <button id="nextQuestion" class="btn btn-primary" onclick="nextQuestion()">Next</button>
+                    <button id="submitTest" class="btn btn-success" onclick="submitPsychometricTest()" style="display: none;">Submit Test</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Personality Test Page -->
+        <section id="personalityTest" class="page">
+            <div class="test-container">
+                <h2>Personality Assessment</h2>
+                <div class="test-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="personalityProgress"></div>
+                    </div>
+                    <span id="personalityProgressText">Question 1 of 8</span>
+                </div>
+                <div class="test-content" id="personalityContent">
+                    <!-- Personality test questions will be populated by JavaScript -->
+                </div>
+                <div class="test-actions">
+                    <button id="prevPersonalityQuestion" class="btn btn-secondary" onclick="previousPersonalityQuestion()" disabled>Previous</button>
+                    <button id="nextPersonalityQuestion" class="btn btn-primary" onclick="nextPersonalityQuestion()">Next</button>
+                    <button id="submitPersonalityTest" class="btn btn-success" onclick="submitPersonalityTest()" style="display: none;">Submit Test</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Page -->
+        <section id="dashboard" class="page">
+            <div class="dashboard-container">
+                <div class="dashboard-header">
+                    <h2>Student Dashboard</h2>
+                    <div class="user-info" id="userInfo">
+                        <!-- User info will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <!-- Profile Card -->
+                    <div class="card profile-card">
+                        <h3><i class="fas fa-user"></i> Profile</h3>
+                        <div id="profileContent">
+                            <!-- Profile content will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Points & Progress -->
+                    <div class="card points-card">
+                        <h3><i class="fas fa-star"></i> Points & Progress</h3>
+                        <div class="points-display">
+                            <div class="current-points">
+                                <span class="points-number" id="currentPoints">0</span>
+                                <span class="points-label">Points</span>
+                            </div>
+                            <div class="progress-section">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="progressFill"></div>
+                                </div>
+                                <p class="progress-text" id="progressText">0 / 50 points to Tier 1</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Badges -->
+                    <div class="card badges-card">
+                        <h3><i class="fas fa-medal"></i> Badges</h3>
+                        <div class="badges-grid" id="badgesGrid">
+                            <!-- Badges will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Skill Ladder -->
+                    <div class="card skill-ladder-card">
+                        <h3><i class="fas fa-ladder"></i> Skill Ladder</h3>
+                        <div class="tier" id="tier1">
+                            <div class="tier-header">
+                                <i class="fas fa-seedling"></i>
+                                <h4>Tier 1 - Foundation</h4>
+                                <span class="tier-points">50+ points</span>
+                            </div>
+                            <div class="tier-benefits">
+                                <p>✓ Udemy Course Access</p>
+                                <p>✓ Virtual Badges</p>
+                                <p>✓ Basic Resources</p>
+                            </div>
+                        </div>
+                        <div class="tier" id="tier2">
+                            <div class="tier-header">
+                                <i class="fas fa-rocket"></i>
+                                <h4>Tier 2 - Advanced</h4>
+                                <span class="tier-points">150+ points</span>
+                            </div>
+                            <div class="tier-benefits">
+                                <p>✓ Colab Pro Access</p>
+                                <p>✓ Mentor Matching</p>
+                                <p>✓ Project Pods</p>
+                            </div>
+                        </div>
+                        <div class="tier" id="tier3">
+                            <div class="tier-header">
+                                <i class="fas fa-crown"></i>
+                                <h4>Tier 3 - Expert</h4>
+                                <span class="tier-points">300+ points</span>
+                            </div>
+                            <div class="tier-benefits">
+                                <p>✓ IoT Kit Booking</p>
+                                <p>✓ Lab Time Access</p>
+                                <p>✓ Demo Day Priority</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Leaderboard -->
+                    <div class="card leaderboard-card">
+                        <h3><i class="fas fa-trophy"></i> Leaderboard</h3>
+                        <div class="leaderboard" id="leaderboard">
+                            <!-- Leaderboard will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="card quick-actions-card">
+                        <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                        <div class="quick-actions">
+                            <button class="btn btn-primary" onclick="showPage('tasks')">
+                                <i class="fas fa-tasks"></i> Complete Task
+                            </button>
+                            <button class="btn btn-secondary" onclick="showPage('booking')">
+                                <i class="fas fa-calendar"></i> Book Kit
+                            </button>
+                            <button class="btn btn-secondary" onclick="showPage('mentorship')">
+                                <i class="fas fa-users"></i> Find Mentor
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Points Chart -->
+                    <div class="card chart-card">
+                        <h3><i class="fas fa-chart-line"></i> Points Progress</h3>
+                        <canvas id="pointsChart" width="400" height="200"></canvas>
+                    </div>
+
+                    <!-- Guidance Board (Tier 1 Only) -->
+                    <div class="card guidance-board" id="guidanceBoard" style="display: none;">
+                        <h3><i class="fas fa-lightbulb"></i> Guidance Board</h3>
+                        <div class="guidance-content" id="guidanceContent">
+                            <!-- Guidance content will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Notifications -->
+                    <div class="card notifications-card">
+                        <h3><i class="fas fa-bell"></i> Notifications</h3>
+                        <div class="notifications-list" id="notificationsList">
+                            <!-- Notifications will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Personality Test Request (for students who completed psychometric test) -->
+                    <div class="card personality-test-card" id="personalityTestCard" style="display: none;">
+                        <h3><i class="fas fa-brain"></i> Personality Test</h3>
+                        <div class="personality-test-content" id="personalityTestContent">
+                            <!-- Personality test request content will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tasks Page -->
+        <section id="tasks" class="page">
+            <div class="tasks-container">
+                <h2>Tasks & Challenges</h2>
+                <div class="tasks-grid" id="tasksGrid">
+                    <!-- Tasks will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Page -->
+        <section id="booking" class="page">
+            <div class="booking-container">
+                <h2>Makerspace Booking</h2>
+                <div class="booking-content">
+                    <div class="kit-inventory">
+                        <h3>Available Kits</h3>
+                        <div class="kits-grid" id="kitsGrid">
+                            <!-- Kit inventory will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="booking-calendar">
+                        <h3>Time Slots</h3>
+                        <div class="time-slots" id="timeSlots">
+                            <!-- Time slots will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mentorship Page -->
+        <section id="mentorship" class="page">
+            <div class="mentorship-container">
+                <h2>Mentorship & Project Pods</h2>
+                <div class="mentorship-content">
+                    <div class="mentors-section">
+                        <h3>Available Mentors</h3>
+                        <div class="mentors-grid" id="mentorsGrid">
+                            <!-- Mentors will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="pods-section">
+                        <h3>Project Pods</h3>
+                        <div class="pods-overview" id="podsOverview">
+                            <!-- Existing pods will be shown here -->
+                        </div>
+                        <div class="pod-form">
+                            <h4>Create New Project Pod</h4>
+                            <input type="text" id="podName" placeholder="Pod Name" class="form-input">
+                            <input type="text" id="member1" placeholder="Member 1 Name" class="form-input">
+                            <input type="text" id="member2" placeholder="Member 2 Name" class="form-input">
+                            <input type="text" id="member3" placeholder="Member 3 Name" class="form-input">
+                            <input type="text" id="member4" placeholder="Member 4 Name" class="form-input">
+                            <button class="btn btn-primary" onclick="createPod()">Create Pod</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Page -->
+        <section id="admin" class="page">
+            <div class="admin-container">
+                <h2>Admin Panel</h2>
+                <div class="admin-tabs">
+                    <button class="tab-btn active" onclick="showAdminTab('students')">Student Management</button>
+                    <button class="tab-btn" onclick="showAdminTab('tests')">Test Approvals</button>
+                    <button class="tab-btn" onclick="showAdminTab('resources')">Resource Management</button>
+                    <button class="tab-btn" onclick="showAdminTab('seminars')">Seminar Management</button>
+                </div>
+                
+                <div class="admin-content">
+                    <!-- Student Management Tab -->
+                    <div id="adminStudents" class="admin-tab active">
+                        <div class="admin-section">
+                            <h3>All Students</h3>
+                            <div class="student-list" id="adminStudentList">
+                                <!-- Student list will be populated by JavaScript -->
+                            </div>
+                        </div>
+                        <div class="admin-section">
+                            <h3>Award Points</h3>
+                            <div class="award-form">
+                                <select id="awardStudent" class="form-input">
+                                    <option value="">Select Student</option>
+                                </select>
+                                <input type="number" id="awardPoints" placeholder="Points to award" class="form-input">
+                                <button class="btn btn-primary" onclick="awardPoints()">Award Points</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Test Approvals Tab -->
+                    <div id="adminTests" class="admin-tab">
+                        <div class="admin-section">
+                            <h3>Psychometric Test Results</h3>
+                            <div class="test-results" id="psychometricResults">
+                                <!-- Test results will be populated by JavaScript -->
+                            </div>
+                        </div>
+                        <div class="admin-section">
+                            <h3>Personality Test Results</h3>
+                            <div class="test-results" id="personalityResults">
+                                <!-- Personality test results will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resource Management Tab -->
+                    <div id="adminResources" class="admin-tab">
+                        <div class="admin-section">
+                            <h3>Resource Utilization</h3>
+                            <div class="utilization-stats" id="utilizationStats">
+                                <!-- Stats will be populated by JavaScript -->
+                            </div>
+                        </div>
+                        <div class="admin-section">
+                            <h3>Create New Resource</h3>
+                            <div class="resource-form">
+                                <input type="text" id="resourceName" placeholder="Resource Name" class="form-input">
+                                <select id="resourceType" class="form-input">
+                                    <option value="">Select Type</option>
+                                    <option value="subscription">Subscription (Udemy, Colab Pro)</option>
+                                    <option value="kit">IoT Kit</option>
+                                    <option value="lab">Lab Access</option>
+                                    <option value="mentor">Mentor Access</option>
+                                </select>
+                                <select id="resourceTier" class="form-input">
+                                    <option value="">Required Tier</option>
+                                    <option value="tier1">Tier 1</option>
+                                    <option value="tier2">Tier 2</option>
+                                    <option value="tier3">Tier 3</option>
+                                </select>
+                                <button class="btn btn-primary" onclick="createResource()">Create Resource</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Seminar Management Tab -->
+                    <div id="adminSeminars" class="admin-tab">
+                        <div class="admin-section">
+                            <h3>Upcoming Seminars</h3>
+                            <div class="seminars-list" id="seminarsList">
+                                <!-- Seminars will be populated by JavaScript -->
+                            </div>
+                        </div>
+                        <div class="admin-section">
+                            <h3>Create New Seminar</h3>
+                            <div class="seminar-form">
+                                <input type="text" id="seminarTitle" placeholder="Seminar Title" class="form-input">
+                                <input type="text" id="seminarSpeaker" placeholder="Speaker Name" class="form-input">
+                                <input type="datetime-local" id="seminarDate" class="form-input">
+                                <select id="seminarTier" class="form-input">
+                                    <option value="tier1">Tier 1 Students</option>
+                                    <option value="tier2">Tier 2+ Students</option>
+                                    <option value="tier3">Tier 3 Students Only</option>
+                                </select>
+                                <button class="btn btn-primary" onclick="createSeminar()">Create Seminar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="modalTitle">Complete Task</h3>
+            <div id="modalContent">
+                <!-- Modal content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Booking Confirmation</h3>
+            <div id="bookingContent">
+                <!-- Booking content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast" class="toast">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
